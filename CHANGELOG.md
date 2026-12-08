@@ -6,6 +6,65 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 [markdownlint](https://dlaa.me/markdownlint/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-08
+
+Maintenance release for Senzing 4.6.0. No public API change and no change
+in behavior for code using the published artifact: the only commit
+touching `src/main/java` since `1.1.0` is a whitespace-only reformat.
+What moves is the test harness, which now accepts Senzing 4.6.0
+installations, and the dependency and plugin versions below.
+
+### Fixed in version 1.1.1
+
+- The test harness no longer rejects Senzing 4.5.0 and 4.6.0
+  installations. Its installation check validated the Senzing config
+  directory by requiring files that Senzing has since stopped shipping:
+  `cfgVariant.json`, which 4.5.0 compiles into the native library, and
+  `defaultGNRCP.config`, which 4.6.0 drops because the native library now
+  uses its own comparison-parameter defaults. Either one missing failed
+  discovery before any test could run:
+
+  ```text
+  InvalidInstallationException: The config directory does not exist or is
+  invalid: /etc/opt/senzing, missingFiles=[ [defaultGNRCP.config] ]
+  ```
+
+  The required list is now `customGn.txt`, `customSn.txt` and
+  `customOn.txt`. The check lives in the `sz-sdk-java` submodule and
+  reaches this project through its test-source root, so the fix arrives
+  by repinning rather than by a change here.
+
+  Note that the Senzing build number matters rather than the version:
+  `4.6.0.26319` still ships `defaultGNRCP.config` and `4.6.0.26342` does
+  not, so a version string alone does not say what an installation
+  contains.
+
+### Changes in version 1.1.1
+
+- Repinned the `sz-sdk-java` submodule from `f5167c4` to `de29ea5`. Besides
+  the installation check above, this picks up a fix for lock-ordering
+  deadlocks in `SzCoreEnvironment` and makes its `execute()` fail-fast
+  state check lock-free. The submodule supplies test sources only, so the
+  published artifact is unaffected.
+- Upgraded `com.senzing:senzing-commons` (test scope) from `4.0.2` to
+  `4.0.4`, which makes the same installation-check correction in the
+  public `SzInstallLocations`. The two classes had drifted apart and are
+  now deliberately kept in step.
+- Adopted [`java-coding-standards`](https://github.com/senzing-garage/java-coding-standards)
+  `0.8.0`, up from `0.7.1`, and reformatted the sources under it. The
+  release changes normative wrapping rules, so the diff is wide: 18 of 31
+  files. Reformatting only; verified to change no non-whitespace content
+  in any file, so there is no behavioral change and nothing user-facing.
+- Upgraded `com.ibm.icu:icu4j` (test scope) from `78.3` to `79.1`.
+- Upgraded `com.github.spotbugs:spotbugs-maven-plugin` (build) from
+  `4.10.4.1` to `4.10.5.0`.
+- Upgraded `org.apache.maven.plugins:maven-surefire-plugin` (build) from
+  `3.6.0` to `3.6.1`.
+- Upgraded `org.jacoco:jacoco-maven-plugin` (build) from `0.8.15` to
+  `0.8.16`.
+- Upgraded `org.sonatype.central:central-publishing-maven-plugin` (build)
+  from `0.11.0` to `0.12.0`.
+
 ## [1.1.0] - 2026-10-23
 
 ### Fixed in version 1.1.0
