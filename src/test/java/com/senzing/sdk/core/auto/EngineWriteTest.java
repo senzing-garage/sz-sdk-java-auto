@@ -71,8 +71,7 @@ public class EngineWriteTest
 
         String instanceName = this.getClass().getSimpleName();
 
-        this.env = SzAutoCoreEnvironment
-            .newAutoBuilder()
+        this.env = SzAutoCoreEnvironment.newAutoBuilder()
             .instanceName(instanceName)
             .settings(settings)
             .verboseLogging(false)
@@ -144,8 +143,8 @@ public class EngineWriteTest
             try {
                 SzEngine engine = (SzEngine) this.env.getEngine();
 
-                String defaultResult = engine.getRecordPreview(
-                    record.toString());
+                String defaultResult
+                    = engine.getRecordPreview(record.toString());
 
                 String explicitResult = engine.getRecordPreview(
                     record.toString(), SZ_RECORD_PREVIEW_DEFAULT_FLAGS);
@@ -187,8 +186,8 @@ public class EngineWriteTest
             try {
                 SzEngine engine = (SzEngine) this.env.getEngine();
 
-                String defaultResult = engine.addRecord(recordKey,
-                                                        record.toString());
+                String defaultResult
+                    = engine.addRecord(recordKey, record.toString());
 
                 String explicitResult = engine.addRecord(
                     recordKey, record.toString(), SZ_ADD_RECORD_DEFAULT_FLAGS);

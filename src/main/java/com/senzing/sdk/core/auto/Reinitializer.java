@@ -111,7 +111,7 @@ class Reinitializer extends Thread
                 if (errorCount > MAX_ERROR_COUNT) {
                     System.err.println(
                         "Giving up on monitoring active configuration after "
-                            + errorCount + " failures");
+                        + errorCount + " failures");
                     return;
                 }
 
@@ -156,7 +156,7 @@ class Reinitializer extends Thread
         } catch (Exception e) {
             System.err.println(
                 "Giving up on monitoring active configuration due to "
-                    + "exception:");
+                + "exception:");
             System.err.println(e.getMessage());
             System.err.println(formatStackTrace(e.getStackTrace()));
         } finally {

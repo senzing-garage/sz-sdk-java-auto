@@ -58,8 +58,7 @@ public class EnsureConfigRecursionTest extends AbstractAutoCoreTest
         public MockEnvironment(String instanceName, String settings)
         {
             super(
-                SzAutoCoreEnvironment
-                    .newAutoBuilder()
+                SzAutoCoreEnvironment.newAutoBuilder()
                     .settings(settings)
                     .instanceName(instanceName)
                     .configRefreshPeriod(REACTIVE_CONFIG_REFRESH)
