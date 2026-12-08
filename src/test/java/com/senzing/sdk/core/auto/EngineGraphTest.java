@@ -64,8 +64,7 @@ public class EngineGraphTest
 
         String instanceName = this.getClass().getSimpleName();
 
-        this.env = SzAutoCoreEnvironment
-            .newAutoBuilder()
+        this.env = SzAutoCoreEnvironment.newAutoBuilder()
             .instanceName(instanceName)
             .settings(settings)
             .verboseLogging(false)
@@ -383,8 +382,8 @@ public class EngineGraphTest
             try {
                 SzEngine engine = (SzEngine) this.env.getEngine();
 
-                Set<Long> entityIDs = new TreeSet<>(
-                    this.getEntityIds(recordKeys));
+                Set<Long> entityIDs
+                    = new TreeSet<>(this.getEntityIds(recordKeys));
 
                 String defaultResult = engine.findNetwork(
                     SzEntityIds.of(entityIDs),

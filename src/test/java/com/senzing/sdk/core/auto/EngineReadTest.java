@@ -58,8 +58,7 @@ public class EngineReadTest
 
         String instanceName = this.getClass().getSimpleName();
 
-        this.env = SzAutoCoreEnvironment
-            .newAutoBuilder()
+        this.env = SzAutoCoreEnvironment.newAutoBuilder()
             .instanceName(instanceName)
             .settings(settings)
             .verboseLogging(false)
@@ -114,8 +113,8 @@ public class EngineReadTest
 
                 String defaultResult = engine.getEntity(recordKey);
 
-                String explicitResult = engine.getEntity(
-                    recordKey, SZ_ENTITY_DEFAULT_FLAGS);
+                String explicitResult
+                    = engine.getEntity(recordKey, SZ_ENTITY_DEFAULT_FLAGS);
 
                 assertEquals(
                     explicitResult,
@@ -141,8 +140,8 @@ public class EngineReadTest
 
                 String defaultResult = engine.getEntity(entityId);
 
-                String explicitResult = engine.getEntity(
-                    entityId, SZ_ENTITY_DEFAULT_FLAGS);
+                String explicitResult
+                    = engine.getEntity(entityId, SZ_ENTITY_DEFAULT_FLAGS);
 
                 assertEquals(
                     explicitResult,
@@ -166,8 +165,8 @@ public class EngineReadTest
 
                 String defaultResult = engine.getRecord(recordKey);
 
-                String explicitResult = engine.getRecord(
-                    recordKey, SZ_RECORD_DEFAULT_FLAGS);
+                String explicitResult
+                    = engine.getRecord(recordKey, SZ_RECORD_DEFAULT_FLAGS);
 
                 assertEquals(
                     explicitResult,

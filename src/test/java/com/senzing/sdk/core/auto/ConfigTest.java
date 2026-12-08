@@ -58,8 +58,7 @@ public class ConfigTest extends AbstractAutoCoreTest implements SzConfigTest
             env.destroy();
         }
 
-        this.env = SzAutoCoreEnvironment
-            .newAutoBuilder()
+        this.env = SzAutoCoreEnvironment.newAutoBuilder()
             .instanceName(instanceName)
             .settings(settings)
             .verboseLogging(false)

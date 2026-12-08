@@ -95,8 +95,7 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
         public MockEnvironment(String instanceName, String settings)
         {
             super(
-                SzAutoCoreEnvironment
-                    .newAutoBuilder()
+                SzAutoCoreEnvironment.newAutoBuilder()
                     .settings(settings)
                     .instanceName(instanceName)
                     .configRefreshPeriod(REACTIVE_CONFIG_REFRESH));
@@ -153,26 +152,26 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
     /**
      * The {@link SzRecordKey} for customer ABC123.
      */
-    public static final SzRecordKey CUSTOMER_ABC123 = SzRecordKey.of(CUSTOMERS,
-                                                                     ABC123);
+    public static final SzRecordKey CUSTOMER_ABC123
+        = SzRecordKey.of(CUSTOMERS, ABC123);
 
     /**
      * The {@link SzRecordKey} for customer DEF456.
      */
-    public static final SzRecordKey CUSTOMER_DEF456 = SzRecordKey.of(CUSTOMERS,
-                                                                     DEF456);
+    public static final SzRecordKey CUSTOMER_DEF456
+        = SzRecordKey.of(CUSTOMERS, DEF456);
 
     /**
      * The {@link SzRecordKey} for employee ABC123.
      */
-    public static final SzRecordKey EMPLOYEE_ABC123 = SzRecordKey.of(EMPLOYEES,
-                                                                     ABC123);
+    public static final SzRecordKey EMPLOYEE_ABC123
+        = SzRecordKey.of(EMPLOYEES, ABC123);
 
     /**
      * The {@link SzRecordKey} for employee DEF456.
      */
-    public static final SzRecordKey EMPLOYEE_DEF456 = SzRecordKey.of(EMPLOYEES,
-                                                                     DEF456);
+    public static final SzRecordKey EMPLOYEE_DEF456
+        = SzRecordKey.of(EMPLOYEES, DEF456);
 
     /**
      * The record definition for the {@link #CUSTOMER_ABC123} and {@link
@@ -411,8 +410,8 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
     {
         try {
             // setup the server socket
-            this.serverSocket = new ServerSocket(
-                0, 20, InetAddress.getLoopbackAddress());
+            this.serverSocket
+                = new ServerSocket(0, 20, InetAddress.getLoopbackAddress());
 
             File repoDirectory = this.getRepositoryDirectory();
             File initFile = new File(repoDirectory, "sz-init.json");
@@ -447,10 +446,10 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
             }
 
             this.socket = this.serverSocket.accept();
-            this.objOutputStream = new ObjectOutputStream(
-                this.socket.getOutputStream());
-            this.objInputStream = new ObjectInputStream(
-                this.socket.getInputStream());
+            this.objOutputStream
+                = new ObjectOutputStream(this.socket.getOutputStream());
+            this.objInputStream
+                = new ObjectInputStream(this.socket.getInputStream());
         } catch (InterruptedException | IOException e) {
             throw new RuntimeException(e);
         }
@@ -492,16 +491,16 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
                     String recordId = getString(recordObj, "RECORD_ID");
 
                     if (CUSTOMERS.equals(dataSource)) {
-                        SzRecordKey recordKey = SzRecordKey.of(dataSource,
-                                                               recordId);
+                        SzRecordKey recordKey
+                            = SzRecordKey.of(dataSource, recordId);
                         byRecordKeyMap.put(recordKey, entityId);
                     }
                 }
             }
 
             this.featureIds = Collections.unmodifiableSet(featureIds);
-            this.byRecordKeyLookup = Collections.unmodifiableMap(
-                byRecordKeyMap);
+            this.byRecordKeyLookup
+                = Collections.unmodifiableMap(byRecordKeyMap);
         } catch (Exception e) {
             fail("Failed to parse entity network: " + network, e);
         }
@@ -587,8 +586,8 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
                                   Boolean           expectRetryable,
                                   Getter<Object[]>  paramGetter)
     {
-        addMethod(handledMethods, results, getter, method, expectRetryable,
-                  paramGetter, null, null);
+        addMethod(handledMethods, results, getter, method,
+                  expectRetryable, paramGetter, null, null);
     }
 
     private static void addMethod(Set<Method>       handledMethods,
@@ -632,8 +631,8 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
             // handle any methods not explicitly handled
             Method[] methods = SzProduct.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null, null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -749,8 +748,8 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
 
             Method[] methods = SzConfigManager.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null, null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -789,8 +788,7 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
             addMethod(
                 handledMethods,
                 results,
-                (test, pre) -> test.env
-                    .getConfigManager()
+                (test, pre) -> test.env.getConfigManager()
                     .createConfig(
                         test.env.getConfigManager().getDefaultConfigId()),
                 SzConfig.class.getMethod("unregisterDataSource", String.class),
@@ -799,8 +797,8 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
 
             Method[] methods = SzConfig.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null, null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -847,8 +845,8 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
 
             Method[] methods = SzDiagnostic.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null, null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -1596,8 +1594,8 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
 
             Method[] methods = SzEngine.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null, null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -1635,12 +1633,12 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
     {
         this.performTest(() -> {
             try {
-                SzConfigRetryable retryable = method.getAnnotation(
-                    SzConfigRetryable.class);
+                SzConfigRetryable retryable
+                    = method.getAnnotation(SzConfigRetryable.class);
                 if (expectRetryable == null) {
                     fail("Method from interface ("
-                         + method.getDeclaringClass().getSimpleName()
-                         + ") is " + (retryable == null ? "not " : "")
+                         + method.getDeclaringClass().getSimpleName() + ") is "
+                         + (retryable == null ? "not " : "")
                          + "annotated and has no explicit config retryable "
                          + "test defined: " + method.toString());
                 }
@@ -1662,8 +1660,8 @@ public class ConfigRetryTest extends AbstractAutoCoreTest
                 String network = (String) this.objInputStream.readObject();
                 this.processNetwork(network);
 
-                Object preProcessResult = (preProcess == null)
-                    ? null : preProcess.process(this);
+                Object preProcessResult
+                    = (preProcess == null) ? null : preProcess.process(this);
 
                 Object target = getter.get(this, preProcessResult);
 
