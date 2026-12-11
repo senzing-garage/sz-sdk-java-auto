@@ -90,8 +90,7 @@ public class BasicRetryTest extends AbstractAutoCoreTest
         public MockEnvironment(String instanceName, String settings)
         {
             super(
-                SzAutoCoreEnvironment
-                    .newAutoBuilder()
+                SzAutoCoreEnvironment.newAutoBuilder()
                     .settings(settings)
                     .instanceName(instanceName)
                     .configRefreshPeriod(REACTIVE_CONFIG_REFRESH)
@@ -171,26 +170,26 @@ public class BasicRetryTest extends AbstractAutoCoreTest
     /**
      * The {@link SzRecordKey} for customer ABC123.
      */
-    public static final SzRecordKey CUSTOMER_ABC123 = SzRecordKey.of(CUSTOMERS,
-                                                                     ABC123);
+    public static final SzRecordKey CUSTOMER_ABC123
+        = SzRecordKey.of(CUSTOMERS, ABC123);
 
     /**
      * The {@link SzRecordKey} for customer DEF456.
      */
-    public static final SzRecordKey CUSTOMER_DEF456 = SzRecordKey.of(CUSTOMERS,
-                                                                     DEF456);
+    public static final SzRecordKey CUSTOMER_DEF456
+        = SzRecordKey.of(CUSTOMERS, DEF456);
 
     /**
      * The {@link SzRecordKey} for employee ABC123.
      */
-    public static final SzRecordKey EMPLOYEE_ABC123 = SzRecordKey.of(EMPLOYEES,
-                                                                     ABC123);
+    public static final SzRecordKey EMPLOYEE_ABC123
+        = SzRecordKey.of(EMPLOYEES, ABC123);
 
     /**
      * The {@link SzRecordKey} for employee DEF456.
      */
-    public static final SzRecordKey EMPLOYEE_DEF456 = SzRecordKey.of(EMPLOYEES,
-                                                                     DEF456);
+    public static final SzRecordKey EMPLOYEE_DEF456
+        = SzRecordKey.of(EMPLOYEES, DEF456);
 
     /**
      * The record definition for the {@link #CUSTOMER_ABC123} and {@link
@@ -431,16 +430,16 @@ public class BasicRetryTest extends AbstractAutoCoreTest
                     String recordId = getString(recordObj, "RECORD_ID");
 
                     if (CUSTOMERS.equals(dataSource)) {
-                        SzRecordKey recordKey = SzRecordKey.of(dataSource,
-                                                               recordId);
+                        SzRecordKey recordKey
+                            = SzRecordKey.of(dataSource, recordId);
                         byRecordKeyMap.put(recordKey, entityId);
                     }
                 }
             }
 
             this.featureIds = Collections.unmodifiableSet(featureIds);
-            this.byRecordKeyLookup = Collections.unmodifiableMap(
-                byRecordKeyMap);
+            this.byRecordKeyLookup
+                = Collections.unmodifiableMap(byRecordKeyMap);
         } catch (Exception e) {
             fail("Failed to parse entity network: " + network, e);
         }
@@ -525,8 +524,8 @@ public class BasicRetryTest extends AbstractAutoCoreTest
                                   Method            method,
                                   Getter<Object[]>  paramGetter)
     {
-        addMethod(handledMethods, results, getter, method, paramGetter, null,
-                  null);
+        addMethod(handledMethods, results, getter,
+                  method, paramGetter, null, null);
     }
 
     private static void addMethod(Set<Method>       handledMethods,
@@ -562,8 +561,8 @@ public class BasicRetryTest extends AbstractAutoCoreTest
             // handle any methods not explicitly handled
             Method[] methods = SzProduct.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -668,8 +667,8 @@ public class BasicRetryTest extends AbstractAutoCoreTest
 
             Method[] methods = SzConfigManager.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -705,8 +704,7 @@ public class BasicRetryTest extends AbstractAutoCoreTest
             addMethod(
                 handledMethods,
                 results,
-                (test, pre) -> test.env
-                    .getConfigManager()
+                (test, pre) -> test.env.getConfigManager()
                     .createConfig(
                         test.env.getConfigManager().getDefaultConfigId()),
                 SzConfig.class.getMethod("unregisterDataSource", String.class),
@@ -714,8 +712,8 @@ public class BasicRetryTest extends AbstractAutoCoreTest
 
             Method[] methods = SzConfig.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -756,8 +754,8 @@ public class BasicRetryTest extends AbstractAutoCoreTest
 
             Method[] methods = SzDiagnostic.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -1407,8 +1405,8 @@ public class BasicRetryTest extends AbstractAutoCoreTest
 
             Method[] methods = SzEngine.class.getMethods();
             for (Method method : methods) {
-                addMethod(handledMethods, results, (test, pre) -> null, method,
-                          null);
+                addMethod(handledMethods, results,
+                          (test, pre) -> null, method, null);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
@@ -1452,8 +1450,8 @@ public class BasicRetryTest extends AbstractAutoCoreTest
 
                 this.env.clearMock();
 
-                Object preProcessResult = (preProcess == null)
-                    ? null : preProcess.process(this);
+                Object preProcessResult
+                    = (preProcess == null) ? null : preProcess.process(this);
 
                 Object target = getter.get(this, preProcessResult);
 

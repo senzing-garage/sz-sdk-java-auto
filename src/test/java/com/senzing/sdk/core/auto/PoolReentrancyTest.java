@@ -86,8 +86,7 @@ public class PoolReentrancyTest extends AbstractAutoCoreTest
         this.performTest(() -> {
             SzAutoCoreEnvironment env = null;
             try {
-                env = SzAutoCoreEnvironment
-                    .newAutoBuilder()
+                env = SzAutoCoreEnvironment.newAutoBuilder()
                     .settings(this.getRepoSettings())
                     .instanceName(this.getInstanceName("PoolReentrancy"))
                     .verboseLogging(false)
@@ -101,8 +100,8 @@ public class PoolReentrancyTest extends AbstractAutoCoreTest
                 Future<Thread[]> future = environment.submitTask(() -> {
                     Thread outer = Thread.currentThread();
 
-                    Thread inner = environment.execute(
-                        () -> Thread.currentThread());
+                    Thread inner
+                        = environment.execute(() -> Thread.currentThread());
 
                     return new Thread[] { outer, inner };
                 });

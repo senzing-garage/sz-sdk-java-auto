@@ -61,8 +61,7 @@ public class EngineHowTest
 
         String instanceName = this.getClass().getSimpleName();
 
-        this.env = SzAutoCoreEnvironment
-            .newAutoBuilder()
+        this.env = SzAutoCoreEnvironment.newAutoBuilder()
             .instanceName(instanceName)
             .settings(settings)
             .verboseLogging(false)
@@ -172,8 +171,8 @@ public class EngineHowTest
 
                 String defaultResult = engine.howEntity(entityID);
 
-                String explicitResult = engine.howEntity(
-                    entityID, SZ_HOW_ENTITY_DEFAULT_FLAGS);
+                String explicitResult
+                    = engine.howEntity(entityID, SZ_HOW_ENTITY_DEFAULT_FLAGS);
 
                 assertEquals(
                     explicitResult,

@@ -105,8 +105,8 @@ public class ConcurrentRetryEngineReadTest extends EngineReadTest
         String reason = null;
         try {
             InstallLocations locations = InstallLocations.findLocations();
-            File installDir = (locations == null)
-                ? null : locations.getInstallDirectory();
+            File installDir
+                = (locations == null) ? null : locations.getInstallDirectory();
 
             if (installDir == null) {
                 reason = "no Senzing installation was found";
@@ -118,15 +118,15 @@ public class ConcurrentRetryEngineReadTest extends EngineReadTest
                 } else {
                     String jsonText = Files.readString(versionFile.toPath());
 
-                    JsonObject jsonObj = JsonUtilities.parseJsonObject(
-                        jsonText);
+                    JsonObject jsonObj
+                        = JsonUtilities.parseJsonObject(jsonText);
 
-                    String buildVersion = JsonUtilities.getString(
-                        jsonObj, BUILD_VERSION_KEY);
+                    String buildVersion
+                        = JsonUtilities.getString(jsonObj, BUILD_VERSION_KEY);
 
                     if (buildVersion == null) {
-                        reason = "no " + BUILD_VERSION_KEY
-                            + " in " + versionFile;
+                        reason
+                            = "no " + BUILD_VERSION_KEY + " in " + versionFile;
                     } else {
                         return new SemanticVersion(buildVersion);
                     }
@@ -138,8 +138,8 @@ public class ConcurrentRetryEngineReadTest extends EngineReadTest
 
         System.err.println(
             "WARNING: could not determine the installed Senzing build "
-                + "version (" + reason + "); version-gated tests will run "
-                + "rather than be skipped.");
+            + "version (" + reason + "); version-gated tests will run "
+            + "rather than be skipped.");
 
         return null;
     }
