@@ -45,7 +45,7 @@ mvn test -Pjacoco
 mvn validate -Pcheckstyle
 
 # Run static analysis with SpotBugs
-mvn validate -Pspotbugs
+mvn -Pspotbugs clean compile spotbugs:check
 ```
 
 ### Release

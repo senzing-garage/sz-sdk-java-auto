@@ -192,7 +192,7 @@ mvn test -Pjacoco
 mvn validate -Pcheckstyle
 
 # Run SpotBugs (with FindSecBugs)
-mvn validate -Pspotbugs
+mvn -Pspotbugs clean compile spotbugs:check
 
 # Release build with GPG signing
 mvn clean install -Prelease
