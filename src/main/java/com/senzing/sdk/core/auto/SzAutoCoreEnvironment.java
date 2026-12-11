@@ -166,8 +166,8 @@ public class SzAutoCoreEnvironment
      * are performed on demand when a method annotated with {@link
      * SzConfigRetryable} fails with an {@link SzException}.
      */
-    public static final Duration REACTIVE_CONFIG_REFRESH = Duration.ofSeconds(
-        0);
+    public static final Duration REACTIVE_CONFIG_REFRESH
+        = Duration.ofSeconds(0);
 
     /**
      * A <code>null</code> {@link Integer} reference that can be used with
@@ -520,7 +520,7 @@ public class SzAutoCoreEnvironment
             if (concurrency != null && concurrency < 0) {
                 throw new IllegalArgumentException(
                     "The specified concurrency cannot be negative: "
-                        + concurrency);
+                    + concurrency);
             }
             this.concurrency = concurrency;
             return ((B) this);
@@ -566,7 +566,7 @@ public class SzAutoCoreEnvironment
             if (maxRetries < 0) {
                 throw new IllegalArgumentException(
                     "The specified maximum number of retries cannot be "
-                        + "negative: " + maxRetries);
+                    + "negative: " + maxRetries);
             }
             this.maxBasicRetries = maxRetries;
             return ((B) this);
@@ -626,9 +626,9 @@ public class SzAutoCoreEnvironment
             {
                 throw new IllegalStateException(
                     "Cannot provide an explicit configuration ID ("
-                        + this.getConfigId() + ") and enable configuration "
-                        + "refresh with a non-null configuration refresh "
-                        + "period (" + this.getConfigRefreshPeriod() + ").");
+                    + this.getConfigId() + ") and enable configuration "
+                    + "refresh with a non-null configuration refresh "
+                    + "period (" + this.getConfigRefreshPeriod() + ").");
             }
 
             return new SzAutoCoreEnvironment(this);
@@ -704,8 +704,8 @@ public class SzAutoCoreEnvironment
         public Object invoke(Object proxy, Method method, Object[] args)
             throws Throwable
         {
-            SzConfigRetryable retryable = method.getAnnotation(
-                SzConfigRetryable.class);
+            SzConfigRetryable retryable
+                = method.getAnnotation(SzConfigRetryable.class);
 
             Object result = null;
             // check if no annotation and just do a standard invocation
@@ -739,8 +739,8 @@ public class SzAutoCoreEnvironment
                 Class<?>[] interfaces = result.getClass().getInterfaces();
                 ClassLoader classLoader = this.getClass().getClassLoader();
                 RetryHandler handler = new RetryHandler(result);
-                result = Proxy.newProxyInstance(classLoader, interfaces,
-                                                handler);
+                result = Proxy.newProxyInstance(classLoader,
+                                                interfaces, handler);
             }
 
             // return the result (possibly proxied)
@@ -890,7 +890,7 @@ public class SzAutoCoreEnvironment
             if (this.maxBasicRetries < 0) {
                 throw new IllegalArgumentException(
                     "The maximum number of basic retries cannot be negative: "
-                        + this.maxBasicRetries);
+                    + this.maxBasicRetries);
             }
 
             // determine the configuration refresh period and mode
@@ -903,7 +903,7 @@ public class SzAutoCoreEnvironment
             } else if (this.configRefreshPeriod.isNegative()) {
                 throw new IllegalArgumentException(
                     "The configuration refresh period cannot be negative: "
-                        + this.configRefreshPeriod);
+                    + this.configRefreshPeriod);
             } else {
                 this.refreshMode = RefreshMode.PROACTIVE;
             }
@@ -1132,8 +1132,8 @@ public class SzAutoCoreEnvironment
             boolean result = false;
             SzConfigManager configMgr = this.getConfigManager();
 
-            TrapDestroyed<Long> getActiveConfigId = new TrapDestroyed<>(
-                () -> this.getActiveConfigId(), -1L);
+            TrapDestroyed<Long> getActiveConfigId
+                = new TrapDestroyed<>(() -> this.getActiveConfigId(), -1L);
 
             TrapDestroyed<Long> getDefaultConfigId = new TrapDestroyed<>(
                 () -> configMgr.getDefaultConfigId(), -1L);
@@ -1162,14 +1162,10 @@ public class SzAutoCoreEnvironment
                 if (tryCount >= MAX_REINITIALIZE_COUNT) {
                     System.err.println(
                         "*** WARNING: Default configuration is constantly "
-                            + "changing.  Could not reinitialize to the latest "
-                            + "default configuration ID after "
-                            + tryCount
-                            + " attempts.  activeConfigId=[ "
-                            + activeConfigId
-                            + " ], defaultConfigId=[ "
-                            + defaultConfigId
-                            + " ]");
+                        + "changing.  Could not reinitialize to the latest "
+                        + "default configuration ID after " + tryCount
+                        + " attempts.  activeConfigId=[ " + activeConfigId
+                        + " ], defaultConfigId=[ " + defaultConfigId + " ]");
 
                     // allow the caller to retry anyway since we did update the
                     // config
@@ -1376,7 +1372,7 @@ public class SzAutoCoreEnvironment
                 if (this.reinitializer.isAlive()) {
                     System.err.println(
                         "Failed to shutdown reinitializer thread: "
-                            + this.reinitializer.getName());
+                        + this.reinitializer.getName());
                 }
             }
             this.reinitializer = null;
@@ -1412,7 +1408,7 @@ public class SzAutoCoreEnvironment
                 if (!this.coreExecutor.isTerminated()) {
                     System.err.println(
                         "Failed to shutdown executor service: concurrency=[ "
-                            + this.concurrency + " ]");
+                        + this.concurrency + " ]");
                 }
             }
         } finally {

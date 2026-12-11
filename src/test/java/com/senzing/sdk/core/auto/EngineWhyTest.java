@@ -63,8 +63,7 @@ public class EngineWhyTest
 
         String instanceName = this.getClass().getSimpleName();
 
-        this.env = SzAutoCoreEnvironment
-            .newAutoBuilder()
+        this.env = SzAutoCoreEnvironment.newAutoBuilder()
             .instanceName(instanceName)
             .settings(settings)
             .verboseLogging(false)
@@ -162,8 +161,8 @@ public class EngineWhyTest
 
     public static List<Arguments> getRecordCombinations()
     {
-        List<Arguments> result = new ArrayList<>(RECORD_KEYS.size()
-                                                 * RECORD_KEYS.size());
+        List<Arguments> result
+            = new ArrayList<>(RECORD_KEYS.size() * RECORD_KEYS.size());
 
         RECORD_KEYS.forEach(key1 -> {
             RECORD_KEYS.forEach(key2 -> {
@@ -200,8 +199,7 @@ public class EngineWhyTest
                 long entityId1 = lookup.getMapByRecordKey().get(recordKey1);
                 long entityId2 = lookup.getMapByRecordKey().get(recordKey2);
 
-                String defaultResult = engine.whyEntities(entityId1,
-                                                          entityId2);
+                String defaultResult = engine.whyEntities(entityId1, entityId2);
 
                 String explicitResult = engine.whyEntities(
                     entityId1, entityId2, SZ_WHY_ENTITIES_DEFAULT_FLAGS);
@@ -252,8 +250,8 @@ public class EngineWhyTest
             try {
                 SzEngine engine = (SzEngine) this.env.getEngine();
 
-                String defaultResult = engine.whyRecords(recordKey1,
-                                                         recordKey2);
+                String defaultResult
+                    = engine.whyRecords(recordKey1, recordKey2);
 
                 String explicitResult = engine.whyRecords(
                     recordKey1, recordKey2, SZ_WHY_RECORDS_DEFAULT_FLAGS);

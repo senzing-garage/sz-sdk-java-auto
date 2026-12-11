@@ -498,8 +498,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
 
                     assertEquals(
                         threadCount,
-                        threadMap
-                            .entrySet()
+                        threadMap.entrySet()
                             .stream()
                             .filter(
                                 (e) -> (e.getKey() instanceof CallingThread))
@@ -509,35 +508,31 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                         + "calling threads");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
+                        threadMap.keySet()
                             .stream()
                             .noneMatch(thread -> thread instanceof CoreThread),
                         "At least some tasks were executed in a CoreThread");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
-                            .stream()
-                            .allMatch(
-                                thread -> (thread instanceof CallingThread
-                                    || thread == Thread.currentThread())),
+                        threadMap.keySet()
+                                 .stream()
+                                 .allMatch(
+                                     thread -> (thread instanceof CallingThread
+                                        || thread == Thread.currentThread())),
                         "At least some tasks were executed in an unexpected "
                         + "thread");
                 } else {
                     assertTrue(
-                        threadMap
-                            .keySet()
-                            .stream()
-                            .noneMatch(
-                                thread -> (thread instanceof CallingThread
-                                    || thread == Thread.currentThread())),
+                        threadMap.keySet()
+                                 .stream()
+                                 .noneMatch(
+                                     thread -> (thread instanceof CallingThread
+                                        || thread == Thread.currentThread())),
                         "At least some tasks were executed in a calling "
                         + "thread");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
+                        threadMap.keySet()
                             .stream()
                             .allMatch(thread -> thread instanceof CoreThread),
                         "At least some tasks were executed outside a "
@@ -725,8 +720,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                 // loop through the threads
                 for (int index = 0; index < threadCount; index++) {
                     Future<String> future = threadPool.submit(() -> {
-                        Future<String> subFuture = environment.submitTask(
-                            task);
+                        Future<String> subFuture = environment.submitTask(task);
                         return subFuture.get();
                     });
                     futures.add(future);
@@ -780,8 +774,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
 
                     assertEquals(
                         threadCount,
-                        threadMap
-                            .entrySet()
+                        threadMap.entrySet()
                             .stream()
                             .filter(
                                 (e) -> (e.getKey() instanceof CallingThread))
@@ -791,35 +784,31 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                         + "calling threads");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
+                        threadMap.keySet()
                             .stream()
                             .noneMatch(thread -> thread instanceof CoreThread),
                         "At least some tasks were executed in a CoreThread");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
-                            .stream()
-                            .allMatch(
-                                thread -> (thread instanceof CallingThread
-                                    || thread == Thread.currentThread())),
+                        threadMap.keySet()
+                                 .stream()
+                                 .allMatch(
+                                     thread -> (thread instanceof CallingThread
+                                        || thread == Thread.currentThread())),
                         "At least some tasks were executed in an unexpected "
                         + "thread");
                 } else {
                     assertTrue(
-                        threadMap
-                            .keySet()
-                            .stream()
-                            .noneMatch(
-                                thread -> (thread instanceof CallingThread
-                                    || thread == Thread.currentThread())),
+                        threadMap.keySet()
+                                 .stream()
+                                 .noneMatch(
+                                     thread -> (thread instanceof CallingThread
+                                        || thread == Thread.currentThread())),
                         "At least some tasks were executed in a calling "
                         + "thread");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
+                        threadMap.keySet()
                             .stream()
                             .allMatch(thread -> thread instanceof CoreThread),
                         "At least some tasks were executed outside a "
@@ -897,8 +886,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                 // loop through the threads
                 for (int index = 0; index < threadCount; index++) {
                     Future<String> future = threadPool.submit(() -> {
-                        Future<String> subFuture = environment.submitTask(
-                            task, expected);
+                        Future<String> subFuture
+                            = environment.submitTask(task, expected);
                         return subFuture.get();
                     });
                     futures.add(future);
@@ -907,8 +896,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                 // execute the same tasks from this thread
                 for (int index = 0; index < threadCount; index++) {
                     try {
-                        Future<String> future = environment.submitTask(
-                            task, expected);
+                        Future<String> future
+                            = environment.submitTask(task, expected);
                         futures.add(future);
                     } catch (Exception e) {
                         fail("Failed with unexpected exception", e);
@@ -953,8 +942,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
 
                     assertEquals(
                         threadCount,
-                        threadMap
-                            .entrySet()
+                        threadMap.entrySet()
                             .stream()
                             .filter(
                                 (e) -> (e.getKey() instanceof CallingThread))
@@ -964,35 +952,31 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                         + "calling threads");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
+                        threadMap.keySet()
                             .stream()
                             .noneMatch(thread -> thread instanceof CoreThread),
                         "At least some tasks were executed in a CoreThread");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
-                            .stream()
-                            .allMatch(
-                                thread -> (thread instanceof CallingThread
-                                    || thread == Thread.currentThread())),
+                        threadMap.keySet()
+                                 .stream()
+                                 .allMatch(
+                                     thread -> (thread instanceof CallingThread
+                                        || thread == Thread.currentThread())),
                         "At least some tasks were executed in an unexpected "
                         + "thread");
                 } else {
                     assertTrue(
-                        threadMap
-                            .keySet()
-                            .stream()
-                            .noneMatch(
-                                thread -> (thread instanceof CallingThread
-                                    || thread == Thread.currentThread())),
+                        threadMap.keySet()
+                                 .stream()
+                                 .noneMatch(
+                                     thread -> (thread instanceof CallingThread
+                                        || thread == Thread.currentThread())),
                         "At least some tasks were executed in a calling "
                         + "thread");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
+                        threadMap.keySet()
                             .stream()
                             .allMatch(thread -> thread instanceof CoreThread),
                         "At least some tasks were executed outside a "
@@ -1106,8 +1090,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
 
                     assertEquals(
                         threadCount,
-                        threadMap
-                            .entrySet()
+                        threadMap.entrySet()
                             .stream()
                             .filter(
                                 (e) -> (e.getKey() instanceof CallingThread))
@@ -1117,35 +1100,31 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                         + "calling threads");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
+                        threadMap.keySet()
                             .stream()
                             .noneMatch(thread -> thread instanceof CoreThread),
                         "At least some tasks were executed in a CoreThread");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
-                            .stream()
-                            .allMatch(
-                                thread -> (thread instanceof CallingThread
-                                    || thread == Thread.currentThread())),
+                        threadMap.keySet()
+                                 .stream()
+                                 .allMatch(
+                                     thread -> (thread instanceof CallingThread
+                                        || thread == Thread.currentThread())),
                         "At least some tasks were executed in an unexpected "
                         + "thread");
                 } else {
                     assertTrue(
-                        threadMap
-                            .keySet()
-                            .stream()
-                            .noneMatch(
-                                thread -> (thread instanceof CallingThread
-                                    || thread == Thread.currentThread())),
+                        threadMap.keySet()
+                                 .stream()
+                                 .noneMatch(
+                                     thread -> (thread instanceof CallingThread
+                                        || thread == Thread.currentThread())),
                         "At least some tasks were executed in a calling "
                         + "thread");
 
                     assertTrue(
-                        threadMap
-                            .keySet()
+                        threadMap.keySet()
                             .stream()
                             .allMatch(thread -> thread instanceof CoreThread),
                         "At least some tasks were executed outside a "
@@ -1202,8 +1181,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
     void testDestroyRaceConditions()
     {
         this.performTest(() -> {
-            SzAutoCoreEnvironment env = SzAutoCoreEnvironment.newAutoBuilder()
-                                                             .build();
+            SzAutoCoreEnvironment env
+                = SzAutoCoreEnvironment.newAutoBuilder().build();
 
             final Object monitor = new Object();
             final Exception[] failures = { null, null, null };
@@ -1259,8 +1238,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                 env.execute(() -> {
                     return null;
                 });
-                fail(
-                    "Unexpectedly managed to execute on a destroyed instance");
+                fail("Unexpectedly managed to execute on a destroyed instance");
             } catch (IllegalStateException expected) {
                 // all is well
             } catch (Exception e) {
@@ -1364,8 +1342,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
             SzAutoCoreEnvironment env = null;
 
             try {
-                env = SzAutoCoreEnvironment
-                    .newAutoBuilder()
+                env = SzAutoCoreEnvironment.newAutoBuilder()
                     .instanceName("GetConfigManager Instance")
                     .settings(settings)
                     .verboseLogging(false)
@@ -1400,8 +1377,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
             SzCoreEnvironment env = null;
 
             try {
-                env = SzAutoCoreEnvironment
-                    .newAutoBuilder()
+                env = SzAutoCoreEnvironment.newAutoBuilder()
                     .instanceName("GetDiagnostic Instance")
                     .settings(settings)
                     .verboseLogging(false)
@@ -1436,8 +1412,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
             SzCoreEnvironment env = null;
 
             try {
-                env = SzAutoCoreEnvironment
-                    .newAutoBuilder()
+                env = SzAutoCoreEnvironment.newAutoBuilder()
                     .instanceName("GetEngine Instance")
                     .settings(settings)
                     .verboseLogging(false)
@@ -1473,8 +1448,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                 SzCoreEnvironment env = null;
 
                 try {
-                    env = SzAutoCoreEnvironment
-                        .newAutoBuilder()
+                    env = SzAutoCoreEnvironment.newAutoBuilder()
                         .instanceName("GetProduct Instance")
                         .settings(settings)
                         .verboseLogging(false)
@@ -1528,8 +1502,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
 
             try {
                 String settings = this.getRepoSettings();
-                String instanceName = this.getInstanceName("ActiveConfig-"
-                                                           + configId);
+                String instanceName
+                    = this.getInstanceName("ActiveConfig-" + configId);
 
                 env = SzAutoCoreEnvironment.newAutoBuilder()
                                            .settings(settings)
@@ -1565,8 +1539,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
 
             try {
                 String settings = this.getRepoSettings();
-                String instanceName = this.getInstanceName(
-                    "ActiveConfigDefault");
+                String instanceName
+                    = this.getInstanceName("ActiveConfigDefault");
 
                 env = SzAutoCoreEnvironment.newAutoBuilder()
                                            .settings(settings)
@@ -1607,10 +1581,10 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
 
         Random prng = new Random(System.currentTimeMillis());
 
-        List<Long> configIds = List.of(this.configId1, this.configId2,
-                                       this.configId3);
-        List<List<?>> configIdCombos = generateCombinations(configIds,
-                                                            configIds);
+        List<Long> configIds
+            = List.of(this.configId1, this.configId2, this.configId3);
+        List<List<?>> configIdCombos
+            = generateCombinations(configIds, configIds);
 
         Collections.shuffle(configIdCombos, prng);
         Collections.shuffle(booleanCombos, prng);
@@ -1641,8 +1615,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
     public void testExecuteException()
     {
         this.performTest(() -> {
-            SzAutoCoreEnvironment env = SzAutoCoreEnvironment.newAutoBuilder()
-                                                             .build();
+            SzAutoCoreEnvironment env
+                = SzAutoCoreEnvironment.newAutoBuilder().build();
             try {
                 env.execute(() -> {
                     throw new IOException("Test exception");
@@ -1739,8 +1713,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
             throws SzException
         {
             super(
-                SzAutoCoreEnvironment
-                    .newAutoBuilder()
+                SzAutoCoreEnvironment.newAutoBuilder()
                     .settings(settings)
                     .instanceName(instanceName)
                     .configRefreshPeriod(REACTIVE_CONFIG_REFRESH));
@@ -1781,8 +1754,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
             throws SzException
         {
             SzConfigManager configMgr = this.getConfigManager();
-            SzConfig config = configMgr.createConfig(
-                configMgr.getDefaultConfigId());
+            SzConfig config
+                = configMgr.createConfig(configMgr.getDefaultConfigId());
             String dataSource = ("DUMMY_SOURCE_"
                 + TextUtilities.randomAlphanumericText(5) + "-"
                 + (++configIndex)).toUpperCase();
@@ -1879,8 +1852,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
 
                     fail(
                         "Unexpectedly succeeded when we should have failed on "
-                            + "retry: "
-                            + result);
+                        + "retry: " + result);
                 } catch (SzException expected) {
                     assertEquals(
                         0,
@@ -1891,7 +1863,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                         mrc.getErrorMessage(),
                         expected.getMessage(),
                         "Retry failed as expected, but not with the expected "
-                            + "error message.");
+                        + "error message.");
                 } finally {
                     SzAutoCoreEnvironment.CONFIG_RETRY_FLAG.set(Boolean.FALSE);
                 }
@@ -1914,7 +1886,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                         mrc.getErrorMessage(),
                         expected.getMessage(),
                         "Task without retry failed as expected, but not with "
-                            + "the expected error message.");
+                        + "the expected error message.");
                 } finally {
                     SzAutoCoreEnvironment.CONFIG_RETRY_FLAG.set(Boolean.FALSE);
                 }
@@ -1933,13 +1905,12 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
     {
         this.performTest(() -> {
             try {
-                new SzAutoCoreEnvironment(
-                    new SzAutoCoreEnvironment.Builder() {
-                        public Integer getConcurrency()
-                        {
-                            return -1;
-                        }
-                    });
+                new SzAutoCoreEnvironment(new SzAutoCoreEnvironment.Builder() {
+                    public Integer getConcurrency()
+                    {
+                        return -1;
+                    }
+                });
 
                 fail("Unexpectedly succeeded environment construction");
             } catch (IllegalArgumentException expected) {
@@ -1955,13 +1926,12 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
     {
         this.performTest(() -> {
             try {
-                new SzAutoCoreEnvironment(
-                    new SzAutoCoreEnvironment.Builder() {
-                        public int getMaxBasicRetries()
-                        {
-                            return -1;
-                        }
-                    });
+                new SzAutoCoreEnvironment(new SzAutoCoreEnvironment.Builder() {
+                    public int getMaxBasicRetries()
+                    {
+                        return -1;
+                    }
+                });
 
                 fail("Unexpectedly succeeded environment construction");
             } catch (IllegalArgumentException expected) {
@@ -1977,13 +1947,12 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
     {
         this.performTest(() -> {
             try {
-                new SzAutoCoreEnvironment(
-                    new SzAutoCoreEnvironment.Builder() {
-                        public Duration getConfigRefreshPeriod()
-                        {
-                            return Duration.ofSeconds(-1);
-                        }
-                    });
+                new SzAutoCoreEnvironment(new SzAutoCoreEnvironment.Builder() {
+                    public Duration getConfigRefreshPeriod()
+                    {
+                        return Duration.ofSeconds(-1);
+                    }
+                });
 
                 fail("Unexpectedly succeeded environment construction");
             } catch (IllegalArgumentException expected) {
@@ -2006,8 +1975,7 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                                            .configRefreshPeriod(period)
                                            .build();
 
-                fail(
-                    "Unexpected success despite conflicting builder settings");
+                fail("Unexpected success despite conflicting builder settings");
             } catch (IllegalStateException expected) {
                 // do nothing
             } catch (Exception e) {
@@ -2049,10 +2017,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                     fail("Unexpected success for concurrency: " + concurrency);
                 }
 
-                assertEquals(
-                    concurrency,
-                    builder.getConcurrency(),
-                    "Result from getConcurrency() is not as expected");
+                assertEquals(concurrency, builder.getConcurrency(),
+                             "Result from getConcurrency() is not as expected");
 
                 // build the environment
                 env = builder.build();
@@ -2070,13 +2036,11 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                     + concurrency);
             } catch (IllegalArgumentException e) {
                 if (concurrency == null || concurrency > 0) {
-                    fail(
-                        "Unexpected exception for concurrency: " + concurrency,
-                        e);
+                    fail("Unexpected exception for concurrency: " + concurrency,
+                         e);
                 }
             } catch (Exception e) {
-                fail("Unexpected exception for concurrency: " + concurrency,
-                     e);
+                fail("Unexpected exception for concurrency: " + concurrency, e);
             } finally {
                 if (env != null) {
                     env.destroy();
@@ -2198,9 +2162,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
                     "Environment max basic retries is not as expected");
             } catch (IllegalArgumentException e) {
                 if (maxRetries > 0) {
-                    fail(
-                        "Unexpected exception for max retries: " + maxRetries,
-                        e);
+                    fail("Unexpected exception for max retries: " + maxRetries,
+                         e);
                 }
             } catch (Exception e) {
                 fail("Unexpected exception for max retries: " + maxRetries, e);
@@ -2216,8 +2179,8 @@ public class SzAutoCoreEnvironmentTest extends AbstractAutoCoreTest
     public void formatStackTraceTest()
     {
         this.performTest(() -> {
-            StackTraceElement[] stackTrace = Thread.currentThread()
-                                                   .getStackTrace();
+            StackTraceElement[] stackTrace
+                = Thread.currentThread().getStackTrace();
 
             Reinitializer.formatStackTrace(stackTrace);
         });
