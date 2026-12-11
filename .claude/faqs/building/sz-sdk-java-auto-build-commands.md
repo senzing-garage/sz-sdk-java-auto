@@ -34,7 +34,7 @@ it, and they are added as test sources via `build-helper-maven-plugin`.
 - `checkstyle` — checkstyle against the shared
   `.java-coding-standards/checkstyle/senzing-checkstyle.xml`.
 - `spotbugs` — SpotBugs + FindSecBugs static analysis
-  (`mvn -Pspotbugs validate`).
+  (`mvn -Pspotbugs clean compile spotbugs:check`).
 - `release` — enables GPG signing for Maven Central deployment
   (`mvn clean install -Prelease`).
 
